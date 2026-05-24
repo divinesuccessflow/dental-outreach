@@ -1,0 +1,9 @@
+[_settings]
+parked = true
+
+[deploy]
+packageManager = "npm"
+
+[railway]
+environment = "production"
+projectId = "83c3cf89-7692-4421-ba8a-254018f1b01b"
