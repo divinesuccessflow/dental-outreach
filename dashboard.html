@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DentalFlow — Houston Dental Outreach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAF7F2;--surface:#FFFFFF;--text:#1C1917;--text-warm:#2C2825;
+  --accent:#9A3412;--accent-light:#FEF3EC;--accent-hover:#7C2B0E;
+  --green:#15803D;--green-light:#ECFDF3;
+  --blue:#1D4ED8;--blue-light:#EFF6FF;
+  --amber:#B45309;--amber-light:#FFFBEB;
+  --muted:#78716C;--muted-light:#A8A29E;
+  --border:#E7E5E4;--border-soft:#F0ECE8;
+  --header-h:60px;--eq:cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+html{font-size:15px}
+body{font-family:"Plus Jakarta Sans",-apple-system,sans-serif;background:var(--bg);color:var(--text-warm);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+.header{height:var(--header-h);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:20px;position:fixed;top:0;left:0;right:0;z-index:100}
+.header-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.header-logo{width:34px;height:34px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.header-logo svg{width:18px;height:18px}
+.header-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.15rem;font-weight:600;letter-spacing:-0.01em;color:var(--text)}
+.header-divider{width:1px;height:28px;background:var(--border);flex-shrink:0}
+.header-strip{display:flex;align-items:baseline;gap:28px;flex-shrink:0}
+.hstat{display:flex;flex-direction:column;gap:1px}
+.hstat-num{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;font-weight:600;line-height:1;color:var(--text)}
+.hstat-label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)}
+.header-search{flex:1;max-width:260px;position:relative;margin-left:auto}
+.header-search input{width:100%;padding:8px 12px 8px 36px;border:1px solid var(--border);border-radius:8px;background:var(--bg);font-family:inherit;font-size:0.8rem;color:var(--text-warm);outline:none;transition:border-color 200ms var(--eq)}
+.header-search input:focus{border-color:var(--accent)}
+.header-search input::placeholder{color:var(--muted-light)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted-light);pointer-events:none}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:0.8rem;font-weight:600;cursor:pointer;transition:background 200ms var(--eq);white-space:nowrap}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary svg{width:14px;height:14px}
+.layout{display:flex;height:calc(100vh - var(--header-h));margin-top:var(--header-h)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;padding:16px 0}
+.sidebar-section{padding:12px 16px}
+.sidebar-section+ .sidebar-section{border-top:1px solid var(--border-soft)}
+.sidebar-label{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px}
+.stage-filter-list{display:flex;flex-direction:column;gap:1px}
+.sf-btn{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:none;border-radius:6px;background:none;font-family:inherit;font-size:0.82rem;color:var(--text-warm);cursor:pointer;width:100%;text-align:left;transition:background 150ms var(--eq)}
+.sf-btn:hover{background:var(--bg)}
+.sf-btn.active{background:var(--accent-light)}
+.sf-btn.active .sf-name{color:var(--accent);font-weight:600}
+.sf-name{flex:1}
+.sf-count{font-family:"JetBrains Mono",monospace;font-size:0.72rem;color:var(--muted)}
+.sf-btn.active .sf-count{color:var(--accent)}
+.filter-group{margin-bottom:12px}
+.fcl{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:6px}
+.fc{display:flex;flex-wrap:wrap;gap:4px}
+.fc-item{padding:3px 9px;border-radius:20px;font-size:0.68rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--muted);font-family:inherit;transition:all 150ms var(--eq)}
+.fc-item:hover{border-color:var(--accent);color:var(--accent)}
+.fc-item.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.offer-banner{background:var(--accent-light);border-top:1px solid var(--border);margin-top:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.ob-label{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);display:flex;align-items:center;gap:5px}
+.ob-label svg{width:10px;height:10px}
+.ob-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:0.95rem;font-weight:600;color:var(--text);line-height:1.3}
+.ob-sub{font-size:0.72rem;color:var(--muted)}
+.btn-offer{margin-top:4px;padding:7px 12px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:inherit;font-size:0.72rem;font-weight:600;cursor:pointer;align-self:flex-start;transition:background 150ms var(--eq)}
+.btn-offer:hover{background:var(--accent-hover)}
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.main-toolbar{padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.tb-label{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)}
+.active-filter{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:var(--accent-light);color:var(--accent);border-radius:20px;font-size:0.72rem;font-weight:600;border:none;cursor:pointer;font-family:inherit;transition:all 150ms var(--eq)}
+.active-filter:hover{background:var(--accent);color:#fff}
+.active-filter svg{width:10px;height:10px}
+.toolbar-spacer{flex:1}
+.pipeline-wrapper{flex:1;overflow-x:auto;overflow-y:hidden;padding:16px 20px 20px}
+.pipeline{display:flex;gap:12px;height:100%;min-width:max-content;align-items:flex-start}
+.pipeline-col{width:248px;flex-shrink:0;display:flex;flex-direction:column;opacity:0;transform:translateY(12px)}
+.col-header{padding:14px 16px 12px;border-bottom:2px solid var(--border);margin-bottom:12px;position:relative}
+.col-stage-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.1rem;font-weight:600;font-style:italic;color:var(--text);line-height:1;margin-bottom:4px}
+.col-count-row{display:flex;align-items:baseline;gap:6px}
+.col-num{font-family:"JetBrains Mono",monospace;font-size:1.5rem;font-weight:600;line-height:1;color:var(--border);transition:color 200ms var(--eq)}
+.pipeline-col:hover .col-num{color:var(--muted-light)}
+.col-num-label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted-light)}
+.col-dot{position:absolute;bottom:-3px;left:16px;width:6px;height:6px;border-radius:50%}
+.col-new .col-dot{background:#C4BAB4}
+.col-enriched .col-dot{background:#3B82F6}
+.col-researched .col-dot{background:#8B5CF6}
+.col-outreach .col-dot{background:#D97706}
+.col-qualified .col-dot{background:#059669}
+.col-booked .col-dot{background:#15803D}
+.col-body{flex:1;overflow-y:auto;padding:0 2px 8px;display:flex;flex-direction:column;gap:0}
+.col-body::-webkit-scrollbar{width:3px}
+.col-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.lead-card{padding:12px 12px 12px 14px;border-bottom:1px solid var(--border-soft);cursor:pointer;position:relative;transition:background 150ms var(--eq);opacity:0;transform:translateY(8px)}
+.lead-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background 150ms var(--eq)}
+.lead-card:hover{background:color-mix(in srgb, var(--bg) 60%, var(--surface))}
+.lead-card:hover::before{background:var(--border)}
+.lead-card.cn::before{background:#C4BAB4}
+.lead-card.ce::before{background:#3B82F6}
+.lead-card.cr::before{background:#8B5CF6}
+.lead-card.co::before{background:#D97706}
+.lead-card.cq::before{background:#059669}
+.lead-card.cb::before{background:#15803D}
+.card-dr{font-weight:700;font-size:0.84rem;color:var(--text);line-height:1.2}
+.card-pr{font-size:0.76rem;color:var(--muted);margin-top:2px}
+.card-loc{font-size:0.7rem;color:var(--muted-light);display:flex;align-items:center;gap:3px;margin-top:4px;font-variant:small-caps;letter-spacing:0.03em}
+.card-loc svg{width:10px;height:10px}
+.card-contacts{display:flex;gap:4px;margin-top:8px}
+.cci{display:flex;align-items:center;gap:3px;font-size:0.68rem;font-weight:600;color:var(--muted-light);padding:2px 6px;border-radius:4px;border:1px solid var(--border-soft);background:var(--bg);transition:all 150ms var(--eq)}
+.cci.has{background:var(--green-light);color:var(--green);border-color:transparent}
+.cci svg{width:9px;height:9px}
+.card-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
+.ctag{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:2px 6px;border-radius:3px}
+.ctag.ih{background:var(--green-light);color:var(--green)}
+.ctag.im{background:var(--amber-light);color:var(--amber)}
+.ctag.sc{background:var(--accent-light);color:var(--accent)}
+.ctag.st{background:var(--blue-light);color:var(--blue)}
+.ctag.em{background:#D1FAE5;color:#047857}
+.card-last{font-size:0.68rem;color:var(--muted-light);margin-top:8px;display:flex;align-items:center;gap:4px}
+.card-last svg{width:9px;height:9px}
+.detail-overlay{position:fixed;inset:0;background:rgba(28,25,23,0.15);z-index:200;opacity:0;pointer-events:none;transition:opacity 250ms var(--eq)}
+.detail-overlay.open{opacity:1;pointer-events:auto}
+.detail-panel{position:fixed;top:0;right:0;width:400px;height:100vh;background:var(--surface);border-left:1px solid var(--border);z-index:201;transform:translateX(100%);transition:transform 300ms var(--eq);display:flex;flex-direction:column;overflow:hidden}
+.detail-panel.open{transform:translateX(0)}
+.detail-header{padding:24px 24px 20px;border-bottom:1px solid var(--border);flex-shrink:0}
+.detail-dr{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;font-weight:600;line-height:1.1;color:var(--text);margin-bottom:4px}
+.detail-pr{font-size:0.88rem;color:var(--muted);font-weight:500;margin-bottom:6px}
+.detail-loc{font-size:0.75rem;color:var(--muted-light);display:flex;align-items:center;gap:4px;font-variant:small-caps;letter-spacing:0.03em}
+.detail-loc svg{width:11px;height:11px}
+.detail-close{position:absolute;top:20px;right:20px;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 150ms var(--eq)}
+.detail-close:hover{background:var(--border-soft)}
+.detail-close svg{width:12px;height:12px;color:var(--muted)}
+.detail-body{flex:1;overflow-y:auto;padding:20px 24px}
+.detail-body::-webkit-scrollbar{width:3px}
+.detail-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.detail-section{margin-bottom:22px}
+.detail-section-label{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.detail-section-label::after{content:'';flex:1;height:1px;background:var(--border-soft)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.contact-item{background:var(--bg);border:1px solid var(--border-soft);border-radius:8px;padding:9px 10px;display:flex;align-items:center;gap:8px}
+.cii{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cii.ph{background:var(--blue-light);color:var(--blue)}
+.cii.em{background:var(--green-light);color:var(--green)}
+.cii.wh{background:var(--green-light);color:#059669}
+.cii.ws{background:var(--bg);border:1px solid var(--border);color:var(--muted-light)}
+.cii svg{width:13px;height:13px}
+.cii-f{flex:1;min-width:0}
+.cii-l{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted-light)}
+.cii-v{font-size:0.78rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cii-s{font-size:0.62rem;font-weight:700;padding:1px 6px;border-radius:4px;flex-shrink:0}
+.cii-s.has{background:var(--green-light);color:var(--green)}
+.cii-s.mis{background:var(--bg);border:1px solid var(--border-soft);color:var(--muted-light)}
+.research-item{background:var(--bg);border:1px solid var(--border-soft);border-radius:8px;padding:9px 12px}
+.ri-l{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted-light)}
+.ri-v{font-size:0.84rem;font-weight:600;margin-top:2px;color:var(--text)}
+.ri-v span{font-weight:400;color:var(--muted)}
+.outreach-log{display:flex;flex-direction:column;gap:4px}
+.outreach-entry{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bg);border-radius:6px;border-left:2px solid var(--border)}
+.oei{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.oei.ph{background:var(--blue-light);color:var(--blue)}
+.oei.em{background:var(--green-light);color:var(--green)}
+.oei.wh{background:var(--green-light);color:#059669}
+.oei svg{width:12px;height:12px}
+.oed{flex:1}
+.oec{font-size:0.8rem;font-weight:600;color:var(--text)}
+.oed2{font-size:0.68rem;color:var(--muted-light)}
+.no-outreach{font-size:0.78rem;color:var(--muted-light);font-style:italic;padding:8px 0}
+.detail-actions{display:flex;gap:8px;margin-bottom:16px}
+.oab{flex:1;padding:11px;border-radius:8px;border:none;cursor:pointer;font-family:inherit;font-size:0.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;transition:all 150ms var(--eq)}
+.oab svg{width:14px;height:14px}
+.oab.ph{background:var(--blue);color:#fff}
+.oab.ph:hover{background:#1e40af}
+.oab.em{background:var(--green);color:#fff}
+.oab.em:hover{background:#065f46}
+.oab.wh{background:#25D366;color:#fff}
+.oab.wh:hover{background:#1a9c4a}
+.qualify-box{background:var(--bg);border:1px solid var(--border-soft);border-radius:10px;padding:14px}
+.qil{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:8px}
+.interest-opts{display:flex;gap:5px;margin-bottom:10px}
+.io{flex:1;padding:8px 4px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;font-family:inherit;font-size:0.73rem;font-weight:600;text-align:center;transition:all 150ms var(--eq)}
+.io:hover{border-color:var(--accent)}
+.io.si{background:var(--green-light);border-color:var(--green);color:var(--green)}
+.io.sw{background:var(--amber-light);border-color:var(--amber);color:var(--amber)}
+.io.su{background:var(--bg);border-color:var(--muted-light);color:var(--muted)}
+.detail-notes{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.82rem;background:var(--surface);resize:vertical;min-height:64px;outline:none;color:var(--text-warm);transition:border-color 200ms var(--eq)}
+.detail-notes:focus{border-color:var(--accent)}
+.btn-qualify{width:100%;margin-top:8px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:0.82rem;font-weight:600;cursor:pointer;transition:background 150ms var(--eq)}
+.btn-qualify:hover{background:var(--accent-hover)}
+.stagenav{display:flex;gap:6px;margin-top:10px}
+.snb{flex:1;padding:7px 4px;border-radius:6px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;font-family:inherit;font-size:0.68rem;font-weight:600;color:var(--muted);transition:all 150ms var(--eq);text-align:center}
+.snb:hover{border-color:var(--accent);color:var(--accent)}
+.modal-overlay{position:fixed;inset:0;background:rgba(28,25,23,0.4);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 250ms var(--eq)}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{background:var(--surface);border-radius:14px;box-shadow:0 20px 60px rgba(28,25,23,0.18);width:640px;max-height:88vh;overflow:hidden;display:flex;flex-direction:column;transform:translateY(20px);transition:transform 300ms var(--eq)}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-header{padding:24px 26px 20px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between}
+.modal-intro{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;font-weight:600;color:var(--text);margin-bottom:3px}
+.modal-intro-sub{font-size:0.8rem;color:var(--muted)}
+.modal-close{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 150ms var(--eq)}
+.modal-close:hover{background:var(--border-soft)}
+.modal-close svg{width:12px;height:12px;color:var(--muted)}
+.modal-body{flex:1;overflow-y:auto;padding:20px 26px}
+.modal-body::-webkit-scrollbar{width:3px}
+.modal-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.modal-tabs{display:flex;border-bottom:2px solid var(--border-soft);margin-bottom:18px}
+.tab-btn{padding:8px 16px;border:none;background:none;font-family:inherit;font-size:0.82rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 150ms var(--eq)}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.modal-search{display:flex;gap:8px;margin-bottom:14px}
+.modal-search input{flex:1;padding:9px 13px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.82rem;background:var(--bg);color:var(--text-warm);outline:none;transition:border-color 200ms var(--eq)}
+.modal-search input:focus{border-color:var(--accent)}
+.modal-search input::placeholder{color:var(--muted-light)}
+.dr-list{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto}
+.dri{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg);border:1px solid var(--border-soft);border-radius:8px;transition:border-color 150ms var(--eq)}
+.dri:hover{border-color:var(--accent)}
+.dra{width:36px;height:36px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.82rem;flex-shrink:0;font-family:"Cormorant Garamond",Georgia,serif}
+.dri-info{flex:1}
+.drn{font-size:0.84rem;font-weight:600;color:var(--text)}
+.drd{font-size:0.74rem;color:var(--muted);margin-top:2px}
+.btn-add{padding:6px 12px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:inherit;font-size:0.72rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background 150ms var(--eq)}
+.btn-add:hover{background:var(--accent-hover)}
+.add-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.add-form .full{grid-column:1/-1}
+.ff{display:flex;flex-direction:column;gap:4px}
+.fl{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)}
+.fi{padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.82rem;background:var(--bg);color:var(--text-warm);outline:none;transition:border-color 200ms var(--eq)}
+.fi:focus{border-color:var(--accent)}
+.btn-create{margin-top:12px;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:0.85rem;font-weight:600;cursor:pointer;transition:background 150ms var(--eq);width:100%}
+.btn-create:hover{background:var(--accent-hover)}
+.modal-offer{width:600px}
+.offer-hero-box{background:var(--accent-light);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:20px;border-left:4px solid var(--accent);display:flex;align-items:flex-start;gap:16px}
+.ohb-icon{width:48px;height:48px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ohb-icon svg{width:24px;height:24px;fill:#fff}
+.ohb-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:600;color:var(--text);margin-bottom:3px}
+.ohb-sub{font-size:0.8rem;color:var(--muted);line-height:1.4}
+.offer-features{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.off-item{background:var(--bg);border:1px solid var(--border-soft);border-radius:8px;padding:11px;display:flex;align-items:flex-start;gap:10px}
+.offi{width:28px;height:28px;border-radius:6px;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.offi svg{width:14px;height:14px}
+.off-title{font-size:0.82rem;font-weight:700;color:var(--text);margin-bottom:1px}
+.off-desc{font-size:0.72rem;color:var(--muted)}
+.offer-pricing{display:flex;gap:10px;margin-bottom:18px}
+.opc{flex:1;padding:16px;border:2px solid var(--border);border-radius:10px;text-align:center;cursor:pointer;transition:all 150ms var(--eq)}
+.opc:hover{border-color:var(--accent)}
+.opc.sel{border-color:var(--accent);background:var(--accent-light)}
+.opc-label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:4px}
+.opc-price{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem;font-weight:600;color:var(--text)}
+.opc-period{font-size:0.72rem;color:var(--muted)}
+.opc-features{list-style:none;margin-top:10px;padding:0;text-align:left}
+.opc-features li{font-size:0.75rem;color:var(--muted);padding:2px 0;display:flex;align-items:center;gap:5px}
+.opc-features li svg{width:11px;height:11px;color:var(--green);flex-shrink:0}
+.offer-cta{display:flex;gap:10px}
+.btn-cta{flex:1;padding:12px;border-radius:8px;border:none;cursor:pointer;font-family:inherit;font-size:0.85rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;transition:background 150ms var(--eq)}
+.btn-cta svg{width:14px;height:14px}
+.btn-cta.primary{background:var(--accent);color:#fff}
+.btn-cta.primary:hover{background:var(--accent-hover)}
+.btn-cta.secondary{background:var(--bg);color:var(--text);border:1.5px solid var(--border)}
+.btn-cta.secondary:hover{border-color:var(--accent);color:var(--accent)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--text);color:#fff;padding:10px 18px;border-radius:8px;font-size:0.8rem;font-weight:600;z-index:500;opacity:0;transition:all 300ms var(--eq);pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes col-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes card-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.pipeline-col,.lead-card{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    <span class="header-name">DentalFlow</span>
+  </div>
+  <div class="header-divider"></div>
+  <div class="header-strip">
+    <div class="hstat"><div class="hstat-num" id="stat-total">15</div><div class="hstat-label">Leads</div></div>
+    <div class="hstat"><div class="hstat-num" id="stat-new">2</div><div class="hstat-label">New</div></div>
+    <div class="hstat"><div class="hstat-num" id="stat-outreach">4</div><div class="hstat-label">Outreach</div></div>
+    <div class="hstat"><div class="hstat-num" id="stat-qualified">2</div><div class="hstat-label">Qualified</div></div>
+    <div class="hstat"><div class="hstat-num" id="stat-booked">2</div><div class="hstat-label">Booked</div></div>
+  </div>
+  <div class="header-search">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+    </svg>
+    <input type="text" id="search-input" placeholder="Search dentists, locations...">
+  </div>
+  <button class="btn-primary" onclick="showFindDentistsModal()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/>
+    </svg>
+    Find Dentists
+  </button>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Pipeline Stages</div>
+      <div class="stage-filter-list">
+        <button class="sf-btn active" data-stage="all" onclick="filterStage('all')">
+          <span class="sf-name">All Leads</span>
+          <span class="sf-count" id="sf-all">15</span>
+        </button>
+        <button class="sf-btn" data-stage="NEW" onclick="filterStage('NEW')">
+          <span class="sf-name">New</span>
+          <span class="sf-count" id="sf-NEW">2</span>
+        </button>
+        <button class="sf-btn" data-stage="ENRICHED" onclick="filterStage('ENRICHED')">
+          <span class="sf-name">Enriched</span>
+          <span class="sf-count" id="sf-ENRICHED">3</span>
+        </button>
+        <button class="sf-btn" data-stage="RESEARCHED" onclick="filterStage('RESEARCHED')">
+          <span class="sf-name">Researched</span>
+          <span class="sf-count" id="sf-RESEARCHED">3</span>
+        </button>
+        <button class="sf-btn" data-stage="OUTREACH" onclick="filterStage('OUTREACH')">
+          <span class="sf-name">Outreach</span>
+          <span class="sf-count" id="sf-OUTREACH">4</span>
+        </button>
+        <button class="sf-btn" data-stage="QUALIFIED" onclick="filterStage('QUALIFIED')">
+          <span class="sf-name">Qualified</span>
+          <span class="sf-count" id="sf-QUALIFIED">2</span>
+        </button>
+        <button class="sf-btn" data-stage="BOOKED" onclick="filterStage('BOOKED')">
+          <span class="sf-name">Booked</span>
+          <span class="sf-count" id="sf-BOOKED">2</span>
+        </button>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="filter-group">
+        <div class="fcl">Channel</div>
+        <div class="fc">
+          <button class="fc-item" data-channel="phone" onclick="filterChannel('phone')">Phone</button>
+          <button class="fc-item" data-channel="email" onclick="filterChannel('email')">Email</button>
+          <button class="fc-item" data-channel="whatsapp" onclick="filterChannel('whatsapp')">WhatsApp</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="fcl">Qualification</div>
+        <div class="fc">
+          <button class="fc-item" data-qual="interested" onclick="filterQualification('interested')">Interested</button>
+          <button class="fc-item" data-qual="warm" onclick="filterQualification('warm')">Warm</button>
+          <button class="fc-item" data-qual="unqualified" onclick="filterQualification('unqualified')">Unqualified</button>
+        </div>
+      </div>
+    </div>
+    <div class="offer-banner">
+      <div class="ob-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        New Offer
+      </div>
+      <div class="ob-title">AI Scheduling Agent from $299/mo</div>
+      <div class="ob-sub">24/7 booking for your practice</div>
+      <button class="btn-offer" onclick="showSchedulingOfferModal()">Learn More</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="main-toolbar" id="main-toolbar">
+      <span class="tb-label">Filters:</span>
+      <button class="active-filter" id="filter-clear" onclick="clearFilters()" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        Clear
+      </button>
+      <div class="toolbar-spacer"></div>
+    </div>
+    <div class="pipeline-wrapper">
+      <div class="pipeline" id="pipeline"></div>
+    </div>
+  </div>
+</div>
+
+<div class="detail-overlay" id="detail-overlay" onclick="closeDetail()"></div>
+<div class="detail-panel" id="detail-panel">
+  <div class="detail-header">
+    <div>
+      <div class="detail-dr" id="detail-dr"></div>
+      <div class="detail-pr" id="detail-pr"></div>
+      <div class="detail-loc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="detail-loc-text"></span>
+      </div>
+    </div>
+    <button class="detail-close" onclick="closeDetail()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="detail-body" id="detail-body"></div>
+</div>
+
+<div class="modal-overlay" id="find-dentists-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-intro">Find Houston Dentists</div>
+        <div class="modal-intro-sub">Add new practices to your outreach pipeline</div>
+      </div>
+      <button class="modal-close" onclick="closeFindDentistsModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="tab-btn active" onclick="switchTab('discover')">Discover</button>
+        <button class="tab-btn" onclick="switchTab('manual')">Add Manually</button>
+      </div>
+      <div class="tab-panel active" id="tab-discover">
+        <div class="modal-search">
+          <input type="text" id="modal-search-input" placeholder="Search by name, area, specialty...">
+          <button class="btn-primary" onclick="searchDentists()" style="padding:9px 14px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Search
+          </button>
+        </div>
+        <div class="dr-list" id="dr-list">
+          <div class="dri">
+            <div class="dra">JP</div>
+            <div class="dri-info"><div class="drn">Dr. James Park</div><div class="drd">Parkview Dentistry, The Woodlands</div></div>
+            <button class="btn-add" onclick="addToPipeline({name:'Dr. James Park',practice:'Parkview Dentistry',location:'The Woodlands, TX'})">Add</button>
+          </div>
+          <div class="dri">
+            <div class="dra">RC</div>
+            <div class="dri-info"><div class="drn">Dr. Rachel Chen</div><div class="drd">Luminous Smiles, Katy</div></div>
+            <button class="btn-add" onclick="addToPipeline({name:'Dr. Rachel Chen',practice:'Luminous Smiles',location:'Katy, TX'})">Add</button>
+          </div>
+          <div class="dri">
+            <div class="dra">MI</div>
+            <div class="dri-info"><div class="drn">Dr. Marcus Ikenna</div><div class="drd">Premier Dental Group, Spring</div></div>
+            <button class="btn-add" onclick="addToPipeline({name:'Dr. Marcus Ikenna',practice:'Premier Dental Group',location:'Spring, TX'})">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-manual">
+        <div class="add-form">
+          <div class="ff">
+            <div class="fl">Doctor Name</div>
+            <input class="fi" type="text" id="manual-name" placeholder="e.g. Dr. Sarah Mitchell">
+          </div>
+          <div class="ff">
+            <div class="fl">Practice Name</div>
+            <input class="fi" type="text" id="manual-practice" placeholder="e.g. Mitchell Cosmetic Dentistry">
+          </div>
+          <div class="ff">
+            <div class="fl">Location</div>
+            <input class="fi" type="text" id="manual-location" placeholder="e.g. Medical Center, Houston">
+          </div>
+          <div class="ff">
+            <div class="fl">Phone</div>
+            <input class="fi" type="text" id="manual-phone" placeholder="+1 (713) 555-0100">
+          </div>
+          <div class="ff full">
+            <div class="fl">Email</div>
+            <input class="fi" type="email" id="manual-email" placeholder="contact@practice.com">
+          </div>
+        </div>
+        <button class="btn-create" onclick="createLeadManual()">Add to Pipeline</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="offer-modal">
+  <div class="modal modal-offer">
+    <div class="modal-header">
+      <div>
+        <div class="modal-intro">AI Scheduling Agent</div>
+        <div class="modal-intro-sub">Automate 24/7 appointment booking for your practice</div>
+      </div>
+      <button class="modal-close" onclick="closeOfferModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="offer-hero-box">
+        <div class="ohb-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ohb-title">Never Miss a Booking Opportunity</div>
+          <div class="ohb-sub">Our AI agent answers calls, books appointments, and confirmations round the clock — so your front desk focuses on care, not phones.</div>
+        </div>
+      </div>
+      <div class="offer-features">
+        <div class="off-item">
+          <div class="offi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div><div class="off-title">24/7 Phone Coverage</div><div class="off-desc">AI answers every call, day or night</div></div>
+        </div>
+        <div class="off-item">
+          <div class="offi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div><div class="off-title">Instant Booking</div><div class="off-desc">Real-time calendar integration</div></div>
+        </div>
+        <div class="off-item">
+          <div class="offi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div><div class="off-title">SMS Confirmations</div><div class="off-desc">Auto-confirm via text message</div></div>
+        </div>
+        <div class="off-item">
+          <div class="offi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div><div class="off-title">No-Shows Reduced</div><div class="off-desc">Automated reminders cut no-shows 40%</div></div>
+        </div>
+      </div>
+      <div class="offer-pricing">
+        <div class="opc" onclick="selectPlan('starter')">
+          <div class="opc-label">Starter</div>
+          <div class="opc-price">$299</div>
+          <div class="opc-period">per month</div>
+          <ul class="opc-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Up to 500 calls/mo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 1 location</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Email support</li>
+          </ul>
+        </div>
+        <div class="opc" onclick="selectPlan('growth')">
+          <div class="opc-label">Growth</div>
+          <div class="opc-price">$599</div>
+          <div class="opc-period">per month</div>
+          <ul class="opc-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Unlimited calls</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Up to 3 locations</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Priority support</li>
+          </ul>
+        </div>
+      </div>
+      <div class="offer-cta">
+        <button class="btn-cta primary" onclick="showToast('Thanks! We\'ll be in touch within 24 hours.')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Schedule Demo
+        </button>
+        <button class="btn-cta secondary" onclick="closeOfferModal()">
+          Maybe Later
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+var leads = [
+  {id:1,name:"Dr. Maria Gonzalez",practice:"Sugar Land Smile Center",location:"Sugar Land, TX",stage:"NEW",contacts:{phone:null,email:null,whatsapp:null},outreach:[],interest:null,notes:"",tags:[]},
+  {id:2,name:"Dr. Fatima Al-Rashid",practice:"Modern Dental Houston",location:"Houston, TX",stage:"NEW",contacts:{phone:null,email:null,whatsapp:null},outreach:[],interest:null,notes:"",tags:[]},
+  {id:3,name:"Dr. Priya Mehta",practice:"Smile Hub Dental",location:"Katy, TX",stage:"ENRICHED",contacts:{phone:"+1 713 555 0142",email:"info@smilehubdental.com",whatsapp:null},outreach:[],interest:null,notes:"",tags:[]},
+  {id:4,name:"Dr. Sanjay Patel",practice:"Comfort Dental Care",location:"Memorial, TX",stage:"ENRICHED",contacts:{phone:"+1 281 555 0178",email:"hello@comfortdentalcare.com",whatsapp:null},outreach:[],interest:null,notes:"",tags:[]},
+  {id:5,name:"Dr. Derek Thompson",practice:"Thompson Family Dental",location:"League City, TX",stage:"ENRICHED",contacts:{phone:"+1 832 555 0234",email:"book@thompsonfamilydental.com",whatsapp:null},outreach:[],interest:null,notes:"",tags:[]},
+  {id:6,name:"Dr. Linda Nwosu",practice:"White Pearl Dentistry",location:"Cypress, TX",stage:"RESEARCHED",contacts:{phone:"+1 713 555 0331",email:null,whatsapp:null},outreach:[],interest:null,notes:"",tags:["4.7 stars","312 reviews"]},
+  {id:7,name:"Dr. Anjali Sharma",practice:"Royal Dental Houston",location:"Houston, TX",stage:"RESEARCHED",contacts:{phone:"+1 713 555 0450",email:null,whatsapp:null},outreach:[],interest:null,notes:"",tags:["4.9 stars","189 reviews","OpenDental"]},
+  {id:8,name:"Dr. Sarah Mitchell",practice:"Mitchell Cosmetic Dentistry",location:"Medical Center, TX",stage:"RESEARCHED",contacts:{phone:"+1 713 555 0567",email:null,whatsapp:null},outreach:[],interest:null,notes:"",tags:["4.6 stars","94 reviews"]},
+  {id:9,name:"Dr. Kevin Tran",practice:"Greater Houston Dental",location:"Galleria, TX",stage:"OUTREACH",contacts:{phone:"+1 713 555 0678",email:"contact@ghdental.com",whatsapp:null},outreach:[{type:"email",date:"May 20, 2026",note:"Intro email sent"}],interest:null,notes:"",tags:[]},
+  {id:10,name:"Dr. Carlos Rivera",practice:"Rivera Advanced Dentistry",location:"Houston, TX",stage:"OUTREACH",contacts:{phone:"+1 713 555 0789",email:"carlos@riveradental.com",whatsapp:"+1 713 555 0790"},outreach:[{type:"whatsapp",date:"May 21, 2026",note:"WhatsApp intro message sent"},{type:"phone",date:"May 22, 2026",note:"Follow-up call, no answer"}],interest:null,notes:"",tags:[]},
+  {id:11,name:"Dr. Emmanuel Adeyemi",practice:"Adeyemi Dental Care",location:"Pearland, TX",stage:"OUTREACH",contacts:{phone:"+1 832 555 0890",email:"info@adeyemidental.com",whatsapp:null},outreach:[{type:"email",date:"May 18, 2026",note:"Initial outreach email"}],interest:null,notes:"",tags:[]},
+  {id:12,name:"Dr. Amara Okafor",practice:"Pearl Dental Studio",location:"River Oaks, TX",stage:"QUALIFIED",contacts:{phone:"+1 713 555 0912",email:"hello@pearldentalstudio.com",whatsapp:null},outreach:[{type:"phone",date:"May 22, 2026",note:"Discovery call completed"},{type:"email",date:"May 24, 2026",note:"Follow-up with proposal deck"}],interest:"interested",notes:"Interested in AI agent for new patient bookings. Demo call May 25 at 2 PM.",tags:[]},
+  {id:13,name:"Dr. Benjamin Obi",practice:"Heights Dental Group",location:"The Heights, TX",stage:"QUALIFIED",contacts:{phone:"+1 713 555 1023",email:"book@heightsdental.com",whatsapp:null},outreach:[{type:"phone",date:"May 19, 2026",note:"Initial discovery call"},{type:"email",date:"May 21, 2026",note:"Sent pricing proposal"}],interest:"warm",notes:"Wants proposal, scheduling call booked for next week.",tags:[]},
+  {id:14,name:"Dr. James Rodriguez",practice:"Rodriguez Family Dentistry",location:"Sugar Land, TX",stage:"BOOKED",contacts:{phone:"+1 832 555 1134",email:"james@rodriguezfamilydental.com",whatsapp:null},outreach:[{type:"phone",date:"May 15, 2026",note:"Qualification call"},{type:"email",date:"May 17, 2026",note:"Sent contract"},{type:"email",date:"May 20, 2026",note:"Contract signed"}],interest:"interested",notes:"Signed up! Onboarding scheduled May 27.",tags:["Signed"]},
+  {id:15,name:"Dr. Natasha Ivanov",practice:"Zen Dental Spa",location:"West University, TX",stage:"BOOKED",contacts:{phone:"+1 713 555 1245",email:"info@zendental.com",whatsapp:null},outreach:[{type:"phone",date:"May 16, 2026",note:"Demo call"},{type:"email",date:"May 18, 2026",note:"Proposal sent"},{type:"phone",date:"May 23, 2026",note:"Contract signed"}],interest:"interested",notes:"Signed up! Onboarding scheduled May 28.",tags:["Signed"]}
+];
+var stages = ["NEW","ENRICHED","RESEARCHED","OUTREACH","QUALIFIED","BOOKED"];
+var stageLabels = {"NEW":"New","ENRICHED":"Enriched","RESEARCHED":"Researched","OUTREACH":"Outreach","QUALIFIED":"Qualified","BOOKED":"Booked"};
+var stageClass = {"NEW":"cn","ENRICHED":"ce","RESEARCHED":"cr","OUTREACH":"co","QUALIFIED":"cq","BOOKED":"cb"};
+var currentFilters = {stage:"all",channel:null,qualification:null,search:""};
+var selectedPlan = null;
+
+function init(){
+  renderPipeline();
+  staggerReveal();
+  document.getElementById("search-input").addEventListener("input",handleSearch);
+}
+function staggerReveal(){
+  document.querySelectorAll(".pipeline-col").forEach((col,i)=>{
+    col.style.animation = "col-reveal 500ms var(--eq) "+(i*100)+"ms forwards";
+  });
+  setTimeout(revealCards,600);
+}
+function revealCards(){
+  document.querySelectorAll(".lead-card").forEach((card,i)=>{
+    card.style.animation = "card-reveal 400ms var(--eq) "+(i*30)+"ms forwards";
+  });
+}
+function getFiltered(){
+  return leads.filter(l=>{
+    if(currentFilters.stage!=="all"&&l.stage!==currentFilters.stage)return false;
+    if(currentFilters.channel&&!l.contacts[currentFilters.channel])return false;
+    if(currentFilters.qualification&&l.interest!==currentFilters.qualification)return false;
+    if(currentFilters.search){
+      var q=currentFilters.search.toLowerCase();
+      if(!l.name.toLowerCase().includes(q)&&!l.practice.toLowerCase().includes(q)&&!l.location.toLowerCase().includes(q))return false;
+    }
+    return true;
+  });
+}
+function renderPipeline(){
+  var pipeline = document.getElementById("pipeline");
+  pipeline.innerHTML = "";
+  stages.forEach(stage=>{
+    var stageLeads = getFiltered().filter(l=>l.stage===stage);
+    var col = document.createElement("div");
+    col.className = "pipeline-col col-"+stage.toLowerCase();
+    col.innerHTML = '<div class="col-header"><div class="col-stage-name">'+stageLabels[stage]+'</div><div class="col-count-row"><div class="col-num">'+stageLeads.length+'</div><div class="col-num-label">leads</div></div><div class="col-dot"></div></div><div class="col-body" id="col-'+stage+'"></div>';
+    pipeline.appendChild(col);
+    var colBody = col.querySelector(".col-body");
+    stageLeads.forEach(lead=>{
+      colBody.appendChild(renderLeadCard(lead));
+    });
+  });
+  setTimeout(revealCards,100);
+}
+function renderLeadCard(lead){
+  var card = document.createElement("div");
+  card.className = "lead-card "+stageClass[lead.stage];
+  card.onclick = ()=>openDetail(lead.id);
+  var phoneIcon = lead.contacts.phone?'<div class="cci has"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Phone</div>':'<div class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Phone</div>';
+  var emailIcon = lead.contacts.email?'<div class="cci has"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email</div>':'<div class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email</div>';
+  var whatsappIcon = lead.contacts.whatsapp?'<div class="cci has"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>WhatsApp</div>':'<div class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>WhatsApp</div>';
+  var tagsHtml = lead.tags.map(t=>{
+    if(t.includes("stars"))return'<span class="ctag st">'+t+'</span>';
+    if(t.includes("reviews"))return'<span class="ctag em">'+t+'</span>';
+    if(t==="OpenDental")return'<span class="ctag sc">OpenDental</span>';
+    if(t==="Signed")return'<span class="ctag ih">Signed</span>';
+    return'<span class="ctag">'+t+'</span>';
+  }).join("");
+  var lastOutreach = lead.outreach.length>0?'<div class="card-last"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>'+lead.outreach[lead.outreach.length-1].date+'</div>':"";
+  card.innerHTML = '<div class="card-dr">'+lead.name.replace("Dr. ","")+'</div><div class="card-pr">'+lead.practice+'</div><div class="card-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>'+lead.location+'</div><div class="card-contacts">'+phoneIcon+emailIcon+whatsappIcon+'</div>'+(tagsHtml?'<div class="card-tags">'+tagsHtml+'</div>':"")+lastOutreach;
+  return card;
+}
+function openDetail(id){
+  var lead = leads.find(l=>l.id===id);
+  if(!lead)return;
+  document.getElementById("detail-dr").textContent = lead.name;
+  document.getElementById("detail-pr").textContent = lead.practice;
+  document.getElementById("detail-loc-text").textContent = lead.location;
+  var body = document.getElementById("detail-body");
+  var contactsHtml = '<div class="detail-section"><div class="detail-section-label">Contacts</div><div class="contact-grid"><div class="contact-item"><div class="cii ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><div class="cii-f"><div class="cii-l">Phone</div><div class="cii-v">'+(lead.contacts.phone||"—")+'</div></div><div class="cii-s '+(lead.contacts.phone?'has':'mis')+'">'+(lead.contacts.phone?'Found':'Missing')+'</div></div><div class="contact-item"><div class="cii em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="cii-f"><div class="cii-l">Email</div><div class="cii-v">'+(lead.contacts.email||"—")+'</div></div><div class="cii-s '+(lead.contacts.email?'has':'mis')+'">'+(lead.contacts.email?'Found':'Missing')+'</div></div></div></div>';
+  var researchHtml = "";
+  if(lead.tags.length>0){
+    researchHtml = '<div class="detail-section"><div class="detail-section-label">Research</div><div class="research-item"><div class="ri-l">Google Rating</div><div class="ri-v">'+lead.tags.find(t=>t.includes("stars"))||"—"+'</div></div><div class="research-item"><div class="ri-l">Reviews</div><div class="ri-v">'+(lead.tags.find(t=>t.includes("reviews"))||"—")+'</div></div></div>';
+  }
+  var outreachLogHtml = '<div class="detail-section"><div class="detail-section-label">Outreach History</div>';
+  if(lead.outreach.length===0){
+    outreachLogHtml += '<div class="no-outreach">No outreach yet. Reach out below.</div>';
+  }else{
+    outreachLogHtml += '<div class="outreach-log">';
+    lead.outreach.forEach(o=>{
+      var iconClass=o.type==="phone"?"ph":o.type==="email"?"em":"wh";
+      outreachLogHtml += '<div class="outreach-entry"><div class="oei '+iconClass+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><div class="oed"><div class="oec">'+o.type.charAt(0).toUpperCase()+o.type.slice(1)+' — '+o.note+'</div><div class="oed2">'+o.date+'</div></div></div>';
+    });
+    outreachLogHtml += '</div>';
+  }
+  outreachLogHtml += '</div>';
+  var qualifyHtml = '<div class="detail-section"><div class="detail-section-label">Qualification</div><div class="qualify-box"><div class="qil">Interest Level</div><div class="interest-opts"><div class="io '+(lead.interest==="interested"?"si":"su")+'" onclick="setInterest('+lead.id+',"interested")">Interested</div><div class="io '+(lead.interest==="warm"?"sw":"su")+'" onclick="setInterest('+lead.id+',"warm")">Warm</div><div class="io '+(lead.interest==="unqualified"?"su":"su")+'" onclick="setInterest('+lead.id+',"unqualified")">Unqualified</div></div><textarea class="detail-notes" id="detail-notes-'+lead.id+'" placeholder="Add notes about this lead...">'+(lead.notes||"")+'</textarea><button class="btn-qualify" onclick="saveNotes('+lead.id+')">Save Notes</button><div class="stagenav"><div class="snb" onclick="moveToStage('+lead.id+',\'NEW\')">New</div><div class="snb" onclick="moveToStage('+lead.id+',\'ENRICHED\')">Enrich</div><div class="snb" onclick="moveToStage('+lead.id+',\'RESEARCHED\')">Research</div><div class="snb" onclick="moveToStage('+lead.id+',\'OUTREACH\')">Outreach</div><div class="snb" onclick="moveToStage('+lead.id+',\'QUALIFIED\')">Qualify</div><div class="snb" onclick="moveToStage('+lead.id+',\'BOOKED\')">Book</div></div></div></div>';
+  body.innerHTML = '<div class="detail-actions"><button class="oab ph" onclick="sendOutreach('+lead.id+',"phone")"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Phone</button><button class="oab em" onclick="sendOutreach('+lead.id+',"email")"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email</button><button class="oab wh" onclick="sendOutreach('+lead.id+',"whatsapp")"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>WhatsApp</button></div>'+contactsHtml+researchHtml+outreachLogHtml+qualifyHtml;
+  document.getElementById("detail-overlay").classList.add("open");
+  document.getElementById("detail-panel").classList.add("open");
+}
+function closeDetail(){
+  document.getElementById("detail-overlay").classList.remove("open");
+  document.getElementById("detail-panel").classList.remove("open");
+}
+function sendOutreach(id,type){
+  var lead = leads.find(l=>l.id===id);
+  if(!lead)return;
+  if(!lead.contacts[type]){showToast("No "+type+" contact found for "+lead.name);return;}
+  var date = new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  var note = type==="phone"?"Outbound call placed":type==="email"?"Email sent":"WhatsApp message sent";
+  lead.outreach.push({type:type,date:date,note:note});
+  showToast("Outreach logged for "+lead.name);
+  openDetail(id);
+}
+function qualifyLead(id,level){setInterest(id,level)}
+function setInterest(id,val){
+  var lead = leads.find(l=>l.id===id);
+  if(lead)lead.interest=val;
+  openDetail(id);
+}
+function saveNotes(id){
+  var lead = leads.find(l=>l.id===id);
+  if(lead){
+    lead.notes = document.getElementById("detail-notes-"+id).value;
+    showToast("Notes saved");
+  }
+}
+function moveToStage(id,stage){
+  var lead = leads.find(l=>l.id===id);
+  if(lead){
+    lead.stage = stage;
+    updateSidebarCounts();
+    renderPipeline();
+    openDetail(id);
+    showToast(lead.name+" moved to "+stageLabels[stage]);
+  }
+}
+function updateSidebarCounts(){
+  var counts = {};
+  stages.forEach(s=>counts[s]=0);
+  leads.forEach(l=>counts[l.stage]++);
+  document.getElementById("sf-all").textContent = leads.length;
+  stages.forEach(s=>document.getElementById("sf-"+s).textContent = counts[s]);
+  var hstats = {
+    total:leads.length,
+    new:counts["NEW"],
+    outreach:counts["OUTREACH"],
+    qualified:counts["QUALIFIED"],
+    booked:counts["BOOKED"]
+  };
+  document.getElementById("stat-total").textContent = hstats.total;
+  document.getElementById("stat-new").textContent = hstats.new;
+  document.getElementById("stat-outreach").textContent = hstats.outreach;
+  document.getElementById("stat-qualified").textContent = hstats.qualified;
+  document.getElementById("stat-booked").textContent = hstats.booked;
+}
+function filterStage(stage){
+  currentFilters.stage=stage;
+  document.querySelectorAll(".sf-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelector(".sf-btn[data-stage=\""+stage+"\"]").classList.add("active");
+  renderPipeline();
+}
+function filterChannel(ch){
+  if(currentFilters.channel===ch){currentFilters.channel=null;document.querySelector(".fc-item[data-channel=\""+ch+"\"]").classList.remove("active");}
+  else{currentFilters.channel=ch;document.querySelectorAll(".fc-item").forEach(i=>i.classList.remove("active"));document.querySelector(".fc-item[data-channel=\""+ch+"\"]").classList.add("active");}
+  renderPipeline();
+}
+function filterQualification(q){
+  if(currentFilters.qualification===q){currentFilters.qualification=null;document.querySelector(".fc-item[data-qual=\""+q+"\"]").classList.remove("active");}
+  else{currentFilters.qualification=q;document.querySelectorAll(".fc-item[data-qual]").forEach(i=>i.classList.remove("active"));document.querySelector(".fc-item[data-qual=\""+q+"\"]").classList.add("active");}
+  renderPipeline();
+}
+function handleSearch(e){
+  currentFilters.search=e.target.value;
+  renderPipeline();
+}
+function clearFilters(){
+  currentFilters={stage:"all",channel:null,qualification:null,search:""};
+  document.querySelectorAll(".fc-item,.sf-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelector(".sf-btn[data-stage=\"all\"]").classList.add("active");
+  document.getElementById("search-input").value="";
+  renderPipeline();
+}
+function showFindDentistsModal(){
+  document.getElementById("find-dentists-modal").classList.add("open");
+}
+function closeFindDentistsModal(){
+  document.getElementById("find-dentists-modal").classList.remove("open");
+  document.getElementById("modal-search-input").value="";
+  switchTab("discover");
+}
+function switchTab(tab){
+  document.querySelectorAll(".tab-btn").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+  document.querySelector(".tab-btn[onclick=\"switchTab(\'"+tab+"\')\"]").classList.add("active");
+  document.getElementById("tab-"+tab).classList.add("active");
+}
+function searchDentists(){
+  showToast("Searching Houston dentist directory...");
+}
+function addToPipeline(data){
+  var newLead = {
+    id:Date.now(),
+    name:data.name,
+    practice:data.practice,
+    location:data.location,
+    stage:"NEW",
+    contacts:{phone:null,email:null,whatsapp:null},
+    outreach:[],
+    interest:null,
+    notes:"",
+    tags:[]
+  };
+  leads.push(newLead);
+  updateSidebarCounts();
+  renderPipeline();
+  closeFindDentistsModal();
+  showToast(data.name+" added to pipeline");
+}
+function createLeadManual(){
+  var name = document.getElementById("manual-name").value.trim();
+  var practice = document.getElementById("manual-practice").value.trim();
+  var location = document.getElementById("manual-location").value.trim();
+  var phone = document.getElementById("manual-phone").value.trim();
+  var email = document.getElementById("manual-email").value.trim();
+  if(!name||!practice){showToast("Please enter doctor name and practice");return;}
+  var newLead = {
+    id:Date.now(),
+    name:name,
+    practice:practice,
+    location:location||"Houston, TX",
+    stage:"NEW",
+    contacts:{phone:phone||null,email:email||null,whatsapp:null},
+    outreach:[],
+    interest:null,
+    notes:"",
+    tags:[]
+  };
+  leads.push(newLead);
+  updateSidebarCounts();
+  renderPipeline();
+  closeFindDentistsModal();
+  showToast(name+" added to pipeline");
+}
+function showSchedulingOfferModal(){
+  document.getElementById("offer-modal").classList.add("open");
+}
+function closeOfferModal(){
+  document.getElementById("offer-modal").classList.remove("open");
+}
+function selectPlan(plan){
+  selectedPlan=plan;
+  document.querySelectorAll(".opc").forEach(p=>p.classList.remove("sel"));
+  event.currentTarget.classList.add("sel");
+}
+function runEnrichment(id){
+  showToast("Enriching contact data for this lead...");
+}
+function showToast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2500);
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
